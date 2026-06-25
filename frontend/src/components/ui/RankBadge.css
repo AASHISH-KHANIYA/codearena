@@ -1,0 +1,37 @@
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rank-badge-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+}
+
+.rank-badge-icon svg {
+  width: 60%;
+  height: 60%;
+}
+
+.rank-badge-xs .rank-badge-icon { width: 18px; height: 18px; }
+.rank-badge-sm .rank-badge-icon { width: 24px; height: 24px; }
+.rank-badge-md .rank-badge-icon { width: 32px; height: 32px; }
+.rank-badge-lg .rank-badge-icon { width: 64px; height: 64px; }
+
+.rank-badge-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.rank-badge-lg .rank-badge-label {
+  font-size: 18px;
+  letter-spacing: 0.18em;
+}

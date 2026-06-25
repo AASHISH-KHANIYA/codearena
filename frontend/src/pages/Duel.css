@@ -1,0 +1,83 @@
+/* =========================================================
+   Duel Page — full-width, no side rail
+   Layout: TopBar → 2col body (Problem | Editor stack) → BottomBar
+   ========================================================= */
+.duel-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-base);
+}
+
+.duel-meta-strip {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.duel-meta-strip code {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  background: transparent;
+  padding: 0;
+}
+.duel-meta-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--border-subtle);
+}
+
+/* =========================================================
+   Main body — 2 columns. Editor side is wider.
+   ========================================================= */
+.duel-body {
+  display: grid;
+  grid-template-columns: minmax(340px, 5fr) minmax(420px, 7fr);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.duel-body > .problem-panel {
+  max-height: calc(100vh - 200px);
+}
+
+.duel-editor-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.duel-editor-stack > .editor-panel {
+  flex: 1;
+  min-height: 360px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1024px) {
+  .duel-body {
+    grid-template-columns: 1fr;
+  }
+  .duel-body > .problem-panel {
+    max-height: 360px;
+  }
+  .duel-editor-stack > .editor-panel {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .duel-page { padding: 12px; gap: 10px; }
+}
